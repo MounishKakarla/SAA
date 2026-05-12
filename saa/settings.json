@@ -1,0 +1,31 @@
+{
+  "model": "claude-sonnet-4-5",
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Read",
+      "Edit",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(DROP TABLE *)",
+      "Bash(chmod 777 *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [".claude/hooks/block-dangerous.sh"],
+    "PostToolUse": [".claude/hooks/format-on-save.sh"],
+    "Stop": [".claude/hooks/desktop-notify.sh"]
+  },
+  "outputStyle": "terse",
+  "statusLine": ".claude/statusline.sh"
+}

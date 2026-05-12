@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframes v7 – Accounting Firm Portal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e4dc;
+    font-family: 'Caveat', cursive;
+    padding: 40px 20px;
+    color: #1a1a1a;
+  }
+
+  h1.doc-title { text-align:center; font-size:28px; font-weight:700; margin-bottom:8px; color:#333; }
+  .doc-subtitle { text-align:center; font-size:15px; color:#666; margin-bottom:48px; font-family:sans-serif; }
+
+  .section-label {
+    font-size:20px; font-weight:700; color:#444;
+    margin:48px 0 14px 0;
+    border-left:4px solid #888; padding-left:12px;
+    max-width:960px; margin-left:auto; margin-right:auto;
+  }
+
+  /* ── wireframe container ── */
+  .wf {
+    background:#f5f2ec; border:2px solid #333;
+    max-width:960px; margin:0 auto 10px auto;
+    overflow:hidden;
+  }
+  .wf-caption {
+    max-width:960px; margin:0 auto 44px;
+    text-align:center; font-size:12px; color:#888;
+    font-family:sans-serif; font-style:italic; padding-top:6px;
+  }
+
+  /* ── browser bar ── */
+  .browser-bar { background:#fff; border-bottom:2px solid #333; padding:7px 14px; font-size:14px; color:#555; }
+
+  /* ── app layout ── */
+  .app { display:flex; min-height:500px; }
+
+  /* ── sidebar ── */
+  .sidebar { width:190px; border-right:2px solid #333; flex-shrink:0; }
+  .nav-item {
+    padding:9px 14px; font-size:16px; cursor:pointer;
+    display:flex; align-items:center; gap:8px;
+    border-bottom:1px solid #ccc; color:#333;
+  }
+  .nav-item.active { background:#e0ddd5; font-weight:700; border-left:3px solid #333; }
+
+  /* ── content ── */
+  .content { flex:1; padding:16px 20px; min-width:0; }
+  .page-title { font-size:23px; font-weight:700; border-bottom:2px solid #333; padding-bottom:9px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; }
+
+  /* ── buttons ── */
+  .btn { border:2px solid #333; background:#f5f2ec; padding:4px 13px; font-family:'Caveat',cursive; font-size:15px; cursor:pointer; border-radius:2px; white-space:nowrap; }
+  .btn-primary { background:#333; color:#f5f2ec; }
+  .btn-sm { font-size:13px; padding:2px 9px; }
+  .btn-danger { border-color:#b00; color:#b00; }
+  .btn-row { display:flex; gap:8px; align-items:center; }
+
+  /* ── tables ── */
+  table { border-collapse:collapse; width:100%; }
+  th { background:#ddd8ce; text-align:left; padding:6px 8px; font-size:14px; font-weight:700; border:1px solid #bbb; }
+  td { padding:5px 8px; font-size:13px; border:1px solid #ccc; vertical-align:middle; }
+  tr:nth-child(even) td { background:#eeebe3; }
+
+  /* ── badges ── */
+  .badge { border:1.5px solid #333; padding:1px 7px; font-size:12px; border-radius:2px; display:inline-block; white-space:nowrap; }
+  .badge-q { border-color:#888; color:#666; }
+  .badge-done { border-color:#333; background:#e8e8e8; }
+  .badge-fail { border-color:#b00; color:#b00; }
+  .badge-active { border-color:#333; }
+  .badge-inactive { border-color:#888; color:#888; }
+  .badge-new { border-color:#555; color:#555; }
+
+  /* ── form elements ── */
+  .frow { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .flabel { font-size:14px; width:128px; flex-shrink:0; }
+  .finput {
+    border:1.5px solid #666; background:#fff;
+    padding:4px 8px; font-family:'Caveat',cursive; font-size:14px;
+    flex:1; min-width:0;
+  }
+  .fselect {
+    border:1.5px solid #666; background:#fff;
+    padding:4px 22px 4px 8px; font-family:'Caveat',cursive; font-size:14px;
+    flex:1; min-width:0; appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0l4.5 5 4.5-5z' fill='%23666'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 7px center;
+  }
+  .fro { font-size:14px; color:#555; flex:1; }
+
+  /* ── cards ── */
+  .card { border:2px solid #333; padding:13px 15px; margin-bottom:12px; background:#faf8f2; }
+  .card-title { font-size:16px; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:5px; margin-bottom:10px; }
+
+  /* ── info box ── */
+  .ibox { border:1.5px solid #888; background:#f0ede4; padding:6px 11px; font-size:12px; color:#555; display:flex; gap:7px; align-items:flex-start; margin:7px 0; border-radius:2px; }
+
+  /* ── tabs ── */
+  .tabs { display:flex; margin-bottom:13px; }
+  .tab { border:1.5px solid #999; padding:4px 15px; font-size:14px; background:#ebe8e0; margin-right:-1px; cursor:pointer; }
+  .tab.on { border-color:#333; background:#f5f2ec; font-weight:700; border-bottom-color:#f5f2ec; position:relative; z-index:1; }
+
+  hr.hr { border:none; border-top:1.5px solid #ccc; margin:9px 0; }
+
+  /* ── token ── */
+  .tok { font-family:monospace; font-size:11px; background:#e8e4d8; border:1.5px solid #999; padding:3px 8px; color:#555; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tok-ok { color:#080; }
+  .tok-exp { color:#b00; border-color:#b00; background:#fdf0f0; }
+
+  /* ── period boxes ── */
+  .pbox { border:2px solid #333; padding:11px 13px; background:#faf8f2; flex:1; }
+  .pbox-hd { font-size:16px; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-bottom:9px; display:flex; justify-content:space-between; }
+  .prow { display:flex; align-items:center; gap:7px; margin-bottom:7px; font-size:13px; }
+  .psel { border:1.5px solid #666; background:#fff; padding:3px 5px; font-family:'Caveat',cursive; font-size:13px; width:66px; }
+
+  /* ── check/radio row ── */
+  .crow { display:flex; align-items:center; gap:6px; font-size:13px; margin:4px 0; }
+  .crow input { width:12px; height:12px; flex-shrink:0; }
+
+  /* ── KPI cards ── */
+  .krow { display:flex; gap:9px; margin-bottom:11px; }
+  .kcard { border:1.5px solid #bbb; padding:8px 10px; flex:1; background:#faf8f2; }
+  .klabel { font-size:11px; color:#666; }
+  .kval { font-size:19px; font-weight:700; }
+  .kper { font-size:10px; color:#888; }
+
+  /* ── AI section ── */
+  .ai-box { border:1.5px solid #bbb; padding:9px 11px; margin-bottom:11px; background:#faf8f2; }
+  .ai-title { font-size:14px; font-weight:700; margin-bottom:6px; }
+  .ai-pt { font-size:11px; margin:3px 0 3px 13px; color:#333; position:relative; }
+  .ai-pt::before { content:'◦'; position:absolute; left:-12px; }
+
+  /* ── login ── */
+  .login-wrap { min-height:460px; display:flex; align-items:center; justify-content:center; background:#ebe8e0; padding:40px; }
+  .login-card { border:2px solid #333; background:#f5f2ec; padding:22px 26px; width:330px; }
+  .logo-box { border:2px solid #555; padding:6px 9px; font-size:10px; text-align:center; color:#888; line-height:1.3; }
+
+  /* ── modal ── */
+  .modal-bg { background:rgba(0,0,0,0.12); min-height:520px; display:flex; align-items:center; justify-content:center; padding:28px; }
+  .modal { border:2px solid #333; background:#f5f2ec; width:540px; max-width:100%; }
+  .modal-hd { display:flex; justify-content:space-between; align-items:center; padding:10px 15px; border-bottom:1.5px solid #ccc; font-size:18px; font-weight:700; }
+  .modal-body { padding:15px; }
+  .modal-ft { display:flex; justify-content:flex-end; gap:9px; padding:9px 15px; border-top:1.5px solid #ccc; }
+
+  /* ── two column ── */
+  .two-col { display:flex; gap:14px; }
+  .two-col > * { flex:1; }
+
+  .sync-note { font-size:12px; color:#666; font-family:sans-serif; margin-bottom:9px; }
+  .role-note { font-size:11px; font-family:sans-serif; color:#888; margin-top:7px; font-style:italic; }
+  .bcrumb { font-size:12px; color:#888; margin-bottom:11px; }
+  .bcrumb .cur { color:#333; font-weight:700; }
+  .profile-btn { width:30px; height:30px; border-radius:50%; border:1.5px solid #bbb; background:#e0ddd5; display:inline-flex; align-items:center; justify-content:center; font-size:15px; cursor:pointer; flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<h1 class="doc-title">WIREFRAMES v7</h1>
+<p class="doc-subtitle">Accounting Firm Portal · All corrections applied (v7)</p>
+
+<!-- ═══════════════════════════════════
+  SCREEN 1 · LOGIN
+═══════════════════════════════════ -->
+<div class="section-label">Screen 1 — Login</div>
+<div class="wf">
+  <div class="browser-bar">https://firmname.saa-portal.com</div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+        <div style="font-size:20px;font-weight:700">Accounting Firm</div>
+        <div class="logo-box">ACCOUNTING<br>FIRM<br>LOGO</div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:14px;margin-bottom:3px">Email / Username</div>
+        <input class="finput" style="width:100%" placeholder="name@firm.com">
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+          <div style="font-size:14px">Password</div>
+          <span style="font-size:12px;color:#888">(Show)</span>
+        </div>
+        <input class="finput" style="width:100%" type="password" value="••••••••">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;text-decoration:underline;color:#555;cursor:pointer">Forgot password?</span>
+        <button class="btn">Log in</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Login · Unique URL per firm · Role-based post-login routing</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 2 · USER MANAGEMENT (Admin view)
+  FIXES:
+  • No "Users" header / label at top of sidebar — nav items only
+  • Accountant = full access except cannot add/edit users (sees own profile only under Users)
+  • Jr Accountant = sees only own profile under Users
+  • Role descriptions clarified in info banner
+═══════════════════════════════════ -->
+<div class="section-label">Screen 2 — User Management</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+      <div class="nav-item active"><span>👤</span> Users</div>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        User Management
+        <span style="display:inline-flex;gap:7px;">
+          <button class="btn">+ New</button>
+          <button class="btn" style="font-size:13px;">⬇ Import / Export Users</button>
+          <button class="btn" style="font-size:13px;">⬇ Import / Export User–Company Mapping</button>
+        </span>
+      </div>
+      <div class="ibox" style="margin-bottom:12px;font-size:12px">
+        <span style="font-size:14px;flex-shrink:0">ℹ</span>
+        <div>
+          <strong>Admin</strong> — Users only · can add/edit users, assign roles, and manage user–company access · no access to Companies, Reports, or Accounting Integration<br>
+          <strong>Accountant</strong> — full access to Reports, Companies, and Accounting Integration · Users menu shows own profile only<br>
+          <strong>Jr Accountant</strong> — assigned companies &amp; reports only · no Users item in sidebar · profile via 👤 icon top-right
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>John</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="264c665e5f5c0845494b">[email&#160;protected]</a></td><td>1234</td><td>Admin</td><td><button class="btn btn-sm">Edit</button></td></tr>
+          <tr><td>2</td><td>Lisa</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ace0ecd4d5d682cfc3c1">[email&#160;protected]</a></td><td>9876</td><td>Accountant</td><td><button class="btn btn-sm">Edit</button></td></tr>
+          <tr><td>3</td><td>Mark</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9ad7dae2e3e0b4f9f5f7">[email&#160;protected]</a></td><td>3335</td><td>Accountant</td><td><button class="btn btn-sm">Edit</button></td></tr>
+          <tr><td>4</td><td>Emma</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7a3f3a02030054191517">[email&#160;protected]</a></td><td>1219</td><td>Jr Accountant</td><td><button class="btn btn-sm">Edit</button></td></tr>
+        </tbody>
+      </table>
+      <div class="role-note">* Admins only see the Users section. Reports, Companies, and Accounting Integration are not accessible to Admins. Accountants and Jr Accountants clicking "Users" go straight to their own profile.<br>Import / Export Users and Import / Export User–Company Mapping buttons open Screen 2b for bulk operations.</div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 2 · Admin sees only Users in sidebar (Reports, Companies, Accounting Integration greyed out) · Accountant = full access to everything except user management · Jr Accountant = assigned companies & reports only</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 3 · ADD / EDIT USER
+  FIX: No "Users" header at top of sidebar — nav only
+═══════════════════════════════════ -->
+<div class="section-label">Screen 3 — Add / Edit User</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+      <div class="nav-item active"><span>👤</span> Users</div>
+    </div>
+    <div class="content">
+      <div class="page-title">Add User</div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Basic Information</div>
+          <div style="display:flex;gap:10px;margin-bottom:9px">
+            <div style="border:2px solid #999;width:62px;height:62px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#888;flex-shrink:0">IMAGE</div>
+            <div style="flex:1">
+              <input class="finput" style="width:100%;margin-bottom:7px" placeholder="Name">
+              <select class="fselect" style="width:100%"><option>Role ▾</option><option>Admin</option><option>Accountant</option><option>Jr Accountant</option></select>
+            </div>
+          </div>
+          <div class="frow"><div class="flabel">Name</div><input class="finput"></div>
+          <div class="frow"><div class="flabel">Email</div><input class="finput"></div>
+          <div class="frow"><div class="flabel">Location</div><input class="finput"></div>
+          <div class="frow">
+            <div class="flabel">Phone</div>
+            <select class="fselect" style="width:28px;flex-shrink:0;margin-right:4px;font-size:11px;padding:3px 1px;overflow:hidden;text-overflow:clip;"><option>🇳🇱 +31</option><option>🇩🇪 +49</option><option>🇧🇪 +32</option><option>🇬🇧 +44</option><option>🇺🇸 +1</option></select>
+            <input class="finput" style="width:180px;" placeholder="6 12345678">
+          </div>
+          <div class="frow"><div class="flabel">Language</div>
+            <select class="fselect"><option>English</option><option selected>Dutch (Nederlands)</option><option>German (Deutsch)</option><option>French (Français)</option></select>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <div>
+              <button class="btn btn-sm" style="font-size:12px;">✉ Resend Verification Email</button>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;margin-top:3px;">Only active if user has not yet verified their account.</div>
+            </div>
+            <button class="btn">Save</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Change Password</div>
+          <div style="margin-bottom:5px;font-size:13px">Current password</div>
+          <input class="finput" style="width:100%;margin-bottom:9px" type="password">
+          <div style="margin-bottom:5px;font-size:13px">New password</div>
+          <input class="finput" style="width:100%;margin-bottom:9px" type="password">
+          <div style="margin-bottom:5px;font-size:13px">Confirm new password</div>
+          <input class="finput" style="width:100%;margin-bottom:10px" type="password">
+          <div style="text-align:right"><button class="btn">Update</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 3 · Language includes Dutch · Phone has country code dropdown</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 4 · EDIT USER — COMPANIES TAB
+═══════════════════════════════════ -->
+<div class="section-label">Screen 4 — Edit User · Companies Tab</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+      <div class="nav-item active"><span>👤</span> Users</div>
+    </div>
+    <div class="content">
+      <div class="page-title">Edit User</div>
+      <div class="tabs">
+        <div class="tab">User Info</div>
+        <div class="tab on">Companies</div>
+      </div>
+      <table>
+        <thead><tr><th>Company ID</th><th>Account ID</th><th>Company Name</th><th>Access</th></tr></thead>
+        <tbody>
+          <tr><td>CMP-001</td><td>ACC-123</td><td>Acme Corp</td><td><input type="checkbox" checked></td></tr>
+          <tr><td>CMP-002</td><td>ACC-234</td><td>SunCo Solutions</td><td><input type="checkbox" checked></td></tr>
+          <tr><td>CMP-003</td><td>ACC-512</td><td>Zeta Enterprises</td><td><input type="checkbox" checked></td></tr>
+          <tr><td>CMP-004</td><td>ACC-621</td><td>Evergreen Manufacturing</td><td><input type="checkbox"></td></tr>
+          <tr><td>CMP-005</td><td>ACC-734</td><td>GreenTech Innovations</td><td><input type="checkbox"></td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;margin-top:10px"><button class="btn">Save</button></div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 4 · Individual user–company checkbox assignment · Bulk assignment done via Screen 2b</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 2b · BULK IMPORT / EXPORT — USERS & MAPPING
+═══════════════════════════════════ -->
+<div class="section-label">Screen 2b — Bulk Import / Export · Users &amp; Company Mapping</div>
+<div class="wf">
+  <div class="app" style="min-height:700px;">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+      <div class="nav-item active"><span>👤</span> Users</div>
+    </div>
+    <div class="content">
+      <div class="page-title" style="font-size:20px;">Bulk Import / Export <a href="#" style="font-size:13px;font-weight:400;margin-left:10px;color:#555;text-decoration:underline;">← Back to Users</a></div>
+
+      <!-- Tabs to switch between the two operations -->
+      <div class="tabs" style="margin-bottom:16px;">
+        <div class="tab on">Users <span style="font-size:11px;font-weight:400;color:#888;">(Import Users button)</span></div>
+        <div class="tab">User–Company Mapping <span style="font-size:11px;font-weight:400;color:#888;">(Import Mapping button)</span></div>
+      </div>
+
+      <!-- ══ TAB 1: USERS ══ -->
+      <div>
+        <!-- Export -->
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-title">⬆ Export Users</div>
+          <div style="font-size:13px;color:#555;margin-bottom:10px;">Download all users as Excel. Use as a template for importing new users or updating existing ones.</div>
+          <div style="background:#f0ede4;border:1.5px solid #ccc;padding:8px 12px;font-size:12px;margin-bottom:10px;">
+            <div style="font-weight:700;margin-bottom:4px;">Excel columns (in order):</div>
+            <div style="font-family:monospace;color:#333;">User ID &nbsp;|&nbsp; Name &nbsp;|&nbsp; Email &nbsp;|&nbsp; Role &nbsp;|&nbsp; Phone Country Code &nbsp;|&nbsp; Phone Number &nbsp;|&nbsp; Language</div>
+          </div>
+          <button class="btn btn-primary" style="font-size:13px;">⬇ Download users.xlsx</button>
+        </div>
+
+        <!-- Import -->
+        <div class="card">
+          <div class="card-title">⬇ Import Users</div>
+          <div style="font-size:13px;color:#555;margin-bottom:10px;">Upload a filled Excel file to bulk-create or update users. If the email already exists, that user's record will be updated. New emails will create new accounts and trigger welcome emails automatically.</div>
+          <div class="ibox" style="margin-bottom:10px;">
+            <span>ℹ</span>
+            <span>Email is the unique identifier. Existing email = update record. New email = create account + send welcome email. Role must be one of: Admin, Accountant, Jr Accountant.</span>
+          </div>
+          <div style="border:2px dashed #aaa;padding:22px;text-align:center;background:#faf8f2;margin-bottom:10px;color:#888;font-size:13px;">
+            📂 Drag &amp; drop .xlsx here, or &nbsp;<span style="text-decoration:underline;cursor:pointer;color:#555;">browse file</span>
+            <div style="font-size:11px;font-family:sans-serif;margin-top:5px;color:#aaa;">Accepted: .xlsx · Max 5 MB</div>
+          </div>
+          <!-- Preview table -->
+          <div style="font-size:12px;font-weight:700;margin-bottom:5px;color:#555;">Preview (first 4 rows):</div>
+          <table style="font-size:11px;">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Language</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Sarah Bakker</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4f3c2e3d2e270f29263d22612c2022">[email&#160;protected]</a></td><td>Accountant</td><td>+31 6 11223344</td><td>Dutch</td><td><span style="color:#060;font-size:11px;">✓ New · welcome email queued</span></td></tr>
+              <tr><td>Lisa van Dijk</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b2722382a0b2d22392665282426">[email&#160;protected]</a></td><td>Accountant</td><td>+31 6 98765432</td><td>Dutch</td><td><span style="color:#888;font-size:11px;">↻ Updated</span></td></tr>
+              <tr><td>Tom</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3c4853517c5a554e51125f5351">[email&#160;protected]</a></td><td>SuperUser</td><td>+31 6 00000000</td><td>English</td><td><span style="color:#b00;font-size:11px;">✕ Invalid role</span></td></tr>
+              <tr><td>Emma Jansen</td><td></td><td>Jr Accountant</td><td>+31 6 55556666</td><td>Dutch</td><td><span style="color:#b00;font-size:11px;">✕ Missing email</span></td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+            <div style="font-size:12px;color:#888;font-family:sans-serif;">2 valid · 2 errors (skipped)</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn">Cancel</button>
+              <button class="btn btn-primary">Import 2 valid rows</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ TAB 2: USER–COMPANY MAPPING (shown when second tab active) ══ -->
+      <div style="margin-top:16px;padding-top:12px;border-top:2px dashed #ccc;">
+        <div style="font-size:12px;color:#888;font-family:sans-serif;font-style:italic;margin-bottom:10px;">Below shows Tab 2 — User–Company Mapping (active when that tab is selected)</div>
+
+        <!-- Export mapping -->
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-title">⬆ Export User–Company Mapping</div>
+          <div style="font-size:13px;color:#555;margin-bottom:10px;">Download the full mapping of all users to all their assigned companies in one file.</div>
+          <div style="background:#f0ede4;border:1.5px solid #ccc;padding:8px 12px;font-size:12px;margin-bottom:10px;">
+            <div style="font-weight:700;margin-bottom:4px;">Excel columns (in order):</div>
+            <div style="font-family:monospace;color:#333;">User ID &nbsp;|&nbsp; User Email &nbsp;|&nbsp; Company Account ID &nbsp;|&nbsp; Company Name &nbsp;|&nbsp; Access (Add / Remove)</div>
+          </div>
+          <button class="btn btn-primary" style="font-size:13px;">⬇ Download user_company_mapping.xlsx</button>
+        </div>
+
+        <!-- Import mapping -->
+        <div class="card">
+          <div class="card-title">⬇ Import User–Company Mapping</div>
+          <div style="font-size:13px;color:#555;margin-bottom:10px;">Upload a mapping file to bulk-assign companies to users across the whole firm. One file covers all users — no need to open each user individually.</div>
+          <div class="ibox" style="margin-bottom:10px;">
+            <span>ℹ</span>
+            <span>Both User ID (or email) and Company Account ID must exist in the system. Access column must be "Add" or "Remove". Add grants access; Remove revokes it. Unknown IDs are flagged and skipped.</span>
+          </div>
+          <div style="border:2px dashed #aaa;padding:22px;text-align:center;background:#faf8f2;margin-bottom:10px;color:#888;font-size:13px;">
+            📂 Drag &amp; drop .xlsx here, or &nbsp;<span style="text-decoration:underline;cursor:pointer;color:#555;">browse file</span>
+            <div style="font-size:11px;font-family:sans-serif;margin-top:5px;color:#aaa;">Accepted: .xlsx · Max 5 MB</div>
+          </div>
+          <!-- Preview table -->
+          <div style="font-size:12px;font-weight:700;margin-bottom:5px;color:#555;">Preview (first 5 rows):</div>
+          <table style="font-size:11px;">
+            <thead><tr><th>User ID / Email</th><th>Company Account ID</th><th>Access</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>lisa@firm.com</td><td>ACC-123</td><td><span style="background:#e8f5e9;border:1px solid #4caf50;padding:1px 6px;font-size:10px;border-radius:2px;">Add</span></td><td><span style="color:#060;font-size:11px;">✓ Access granted</span></td></tr>
+              <tr><td>lisa@firm.com</td><td>ACC-512</td><td><span style="background:#e8f5e9;border:1px solid #4caf50;padding:1px 6px;font-size:10px;border-radius:2px;">Add</span></td><td><span style="color:#888;font-size:11px;">↻ Already has access</span></td></tr>
+              <tr><td>mark@firm.com</td><td>ACC-234</td><td><span style="background:#e8f5e9;border:1px solid #4caf50;padding:1px 6px;font-size:10px;border-radius:2px;">Add</span></td><td><span style="color:#060;font-size:11px;">✓ Access granted</span></td></tr>
+              <tr><td>emma@firm.com</td><td>ACC-621</td><td><span style="background:#fdecea;border:1px solid #e53935;padding:1px 6px;font-size:10px;border-radius:2px;color:#b00;">Remove</span></td><td><span style="color:#b00;font-size:11px;">✓ Access removed</span></td></tr>
+              <tr><td>unknown@firm.com</td><td>ACC-512</td><td><span style="background:#e8f5e9;border:1px solid #4caf50;padding:1px 6px;font-size:10px;border-radius:2px;">Add</span></td><td><span style="color:#b00;font-size:11px;">✕ User not found</span></td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+            <div style="font-size:12px;color:#888;font-family:sans-serif;">3 valid · 1 duplicate (skipped) · 1 error (skipped)</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn">Cancel</button>
+              <button class="btn btn-primary">Import 3 valid rows</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 2b · Tab 1: Bulk import/export users · Tab 2: Mapping with Access column (Add / Remove) · Export includes Access field · Import grants or revokes access per row</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 5 · COMPANIES LIST
+═══════════════════════════════════ -->
+<div class="section-label">Screen 5 — Companies List</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item active"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <span>Companies</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <button class="btn">+ New Company</button>
+          <button class="btn" style="font-size:13px;">Import Users</button>
+          <button class="btn" style="font-size:13px;">⬇ Import / Export</button>
+          <span class="profile-btn" title="My Profile">👤</span>
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:700;">Status:</span>
+        <select class="fselect" style="width:140px;font-size:13px;">
+          <option selected>All</option>
+          <option>New</option>
+          <option>Active</option>
+          <option>Inactive</option>
+          <option>Archived</option>
+        </select>
+        <span style="font-size:11px;color:#888;font-family:sans-serif;">Archived companies only visible when Archived is selected</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Company ID ↕</th><th>Account ID</th><th>Name</th><th>Type</th><th>Status</th><th>Assigned Users</th><th>Last Sync / Period ↕</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CMP-001</td><td>ACC-123</td><td>Acme Corp</td><td>Manufacturing</td><td><span class="badge badge-new">New</span></td><td>—</td><td>—</td><td>✏️</td></tr>
+          <tr><td>CMP-002</td><td>ACC-234</td><td>SunCo</td><td>Solar</td><td><span class="badge badge-active">Active</span></td><td>Lisa, Emma</td><td>18-03-2024 / 2025 P6</td><td>✏️</td></tr>
+          <tr><td>CMP-003</td><td>ACC-512</td><td>Zeta Inc</td><td>Consulting</td><td><span class="badge badge-active">Active</span></td><td>Mark</td><td>18-03-2024 / 2025 P7</td><td>✏️</td></tr>
+          <tr><td>CMP-004</td><td>ACC-621</td><td>Evergreen Mfg</td><td>Electronics</td><td><span class="badge badge-active">Active</span></td><td>Lisa, Emma</td><td>21-03-2024 / 2025 P5</td><td>✏️</td></tr>
+          <tr><td>CMP-005</td><td>ACC-734</td><td>GreenTech</td><td>Technology</td><td><span class="badge badge-inactive">Inactive</span></td><td>—</td><td>10-03-2024 / 2024 P12</td><td>✏️</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 5 · Users nav removed for Accountants/Jr Accountants · 👤 profile icon top-right · Status filter dropdown · Import/Export → Screen 5b</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 5b · IMPORT / EXPORT — COMPANIES
+═══════════════════════════════════ -->
+<div class="section-label">Screen 5b — Import / Export · Companies</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item active"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title" style="font-size:20px;">Import / Export — Companies <a href="#" style="font-size:13px;font-weight:400;margin-left:10px;color:#555;text-decoration:underline;">← Back to Companies</a></div>
+
+      <!-- Export section -->
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-title">⬆ Export</div>
+        <div style="font-size:13px;color:#555;margin-bottom:10px;">Download all companies as an Excel file. Use this as a template for importing.</div>
+        <div style="background:#f0ede4;border:1.5px solid #ccc;padding:8px 12px;font-size:12px;margin-bottom:10px;">
+          <div style="font-weight:700;margin-bottom:4px;">Excel columns (in order):</div>
+          <div style="font-family:monospace;color:#333;">Company ID &nbsp;|&nbsp; Account ID &nbsp;|&nbsp; Name &nbsp;|&nbsp; Business Type &nbsp;|&nbsp; Address &nbsp;|&nbsp; Contact Name &nbsp;|&nbsp; Phone &nbsp;|&nbsp; Status</div>
+        </div>
+        <button class="btn btn-primary" style="font-size:13px;">⬇ Download companies.xlsx</button>
+      </div>
+
+      <!-- Import section -->
+      <div class="card">
+        <div class="card-title">⬇ Import</div>
+        <div style="font-size:13px;color:#555;margin-bottom:10px;">Upload a filled Excel file. New companies will be added; existing Account IDs will be updated.</div>
+        <div class="ibox" style="margin-bottom:10px;">
+          <span>ℹ</span>
+          <span>Download the export template first to ensure correct column format. Account ID is required for each row.</span>
+        </div>
+        <!-- File drop zone -->
+        <div style="border:2px dashed #aaa;padding:22px;text-align:center;background:#faf8f2;margin-bottom:10px;color:#888;font-size:13px;">
+          📂 Drag &amp; drop .xlsx here, or &nbsp;<span style="text-decoration:underline;cursor:pointer;color:#555;">browse file</span>
+          <div style="font-size:11px;font-family:sans-serif;margin-top:5px;color:#aaa;">Accepted: .xlsx · Max 5 MB</div>
+        </div>
+        <!-- Preview table (shown after file selected) -->
+        <div style="font-size:12px;font-weight:700;margin-bottom:5px;color:#555;">Preview (first 3 rows of uploaded file):</div>
+        <table style="font-size:12px;">
+          <thead><tr><th>Account ID</th><th>Name</th><th>Business Type</th><th>Address</th><th>Contact Name</th><th>Phone</th><th>Status</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>901</td><td>NewCo BV</td><td>Retail</td><td>Hoofdstraat 1</td><td>Jan Bakker</td><td>+31 6 11223344</td><td>Active</td><td><span style="color:#060;font-size:11px;">✓ New</span></td></tr>
+            <tr><td>512</td><td>Zeta Inc</td><td>Consulting</td><td>—</td><td>John Doe</td><td>+31 6 12345678</td><td>Active</td><td><span style="color:#888;font-size:11px;">↻ Update</span></td></tr>
+            <tr><td></td><td>Bad Row</td><td></td><td></td><td></td><td></td><td></td><td><span style="color:#b00;font-size:11px;">✕ Missing Account ID</span></td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button class="btn">Cancel</button>
+          <button class="btn btn-primary">Import 2 valid rows</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 5b · Export downloads template xlsx · Columns: Company ID, Account ID, Name, Type, Address, Contact, Phone, Status · Duplicate Account IDs = update · Missing Account ID = error row</div>
+
+
+<!-- ═══════════════════════════════════
+  SCREEN 6 · COMPANY INFO TAB
+═══════════════════════════════════ -->
+<div class="section-label">Screen 6 — Company · Info Tab</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item active"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title"><span>Company</span><span style="display:inline-flex;align-items:center;gap:8px;"><button class="btn">Fetch</button><span class="profile-btn" title="My Profile">👤</span></span></div>
+      <div class="tabs">
+        <div class="tab on">Company Info</div>
+        <div class="tab">Requests</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Company Info</div>
+        <div class="frow"><div class="flabel">Company ID</div><div class="fro" style="color:#666;font-size:13px;">CMP-003 <span style="font-size:10px;color:#aaa;font-family:sans-serif;">(system-generated)</span></div></div>
+        <div class="frow"><div class="flabel">Account ID</div><input class="finput" value="ACC-512" readonly style="background:#f0f0f0;color:#666;"></div>
+        <div style="font-size:10px;color:#888;font-family:sans-serif;margin:-4px 0 7px 130px;">Mapped from Exact Division ID · read-only</div>
+        <div class="frow"><div class="flabel">Name</div><input class="finput" value="Zeta Inc"></div>
+        <div class="frow"><div class="flabel">Business Type</div>
+          <select class="fselect">
+            <option>Consulting</option><option>Manufacturing</option><option>Retail</option>
+            <option>Technology</option><option>Solar / Energy</option><option>Electronics</option>
+            <option>Construction</option><option>Healthcare</option><option>Logistics</option>
+            <option>Financial Services</option><option>Other</option>
+          </select>
+        </div>
+        <div class="frow"><div class="flabel">Address</div><input class="finput"></div>
+        <div class="frow"><div class="flabel">Contact Name</div><input class="finput" value="John Doe"></div>
+        <div class="frow">
+          <div class="flabel">Phone Number</div>
+          <select class="fselect" style="width:28px;flex-shrink:0;margin-right:4px;font-size:11px;padding:3px 1px;overflow:hidden;text-overflow:clip;"><option>🇳🇱 +31</option><option>🇩🇪 +49</option><option>🇧🇪 +32</option><option>🇬🇧 +44</option><option>🇺🇸 +1</option></select>
+          <input class="finput" style="width:180px;" value="6 12345678">
+        </div>
+        <div class="frow"><div class="flabel">Status</div>
+          <select class="fselect"><option>New</option><option>Active</option><option>Inactive</option></select>
+        </div>
+        <div style="font-size:10px;color:#888;font-family:sans-serif;margin:-4px 0 7px 130px;">New = no sync yet · Active = synced at least once · Inactive = no sync in over a year</div>
+        <div class="frow"><div class="flabel">Integration</div>
+          <div class="fro" style="font-size:13px;"><span style="color:#080;font-weight:700;">● Active</span> &nbsp;Lisa van Dijk &nbsp;<span style="font-size:11px;color:#888;font-family:sans-serif;">Connected: 23-03-2024 · Expires: 15-06-2026</span></div>
+        </div>
+        <div style="font-size:10px;color:#888;font-family:sans-serif;margin:-4px 0 7px 130px;">Exact connection used to sync this company · manage via Accounting Integration</div>
+        <hr class="hr">
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px">Assigned Staff</div>
+        <div class="frow">
+          <div class="flabel">Staff</div>
+          <div style="flex:1;border:1.5px solid #666;background:#fff;padding:5px 8px;min-height:34px;display:flex;align-items:center;flex-wrap:wrap;gap:5px;">
+            <span style="background:#e0ddd5;border:1px solid #bbb;padding:1px 7px;font-size:12px;border-radius:2px;">Lisa van Dijk ✕</span>
+            <span style="background:#e0ddd5;border:1px solid #bbb;padding:1px 7px;font-size:12px;border-radius:2px;">Mark Smit ✕</span>
+            <span style="background:#e0ddd5;border:1px solid #bbb;padding:1px 7px;font-size:12px;border-radius:2px;">Emma Jansen ✕</span>
+          </div>
+          <button class="btn btn-sm" style="margin-left:6px;font-size:16px;padding:2px 10px;line-height:1">+</button>
+        </div>
+        <div style="font-size:11px;color:#888;font-family:sans-serif;margin:3px 0 10px 130px">Click + to add users · Click ✕ to remove · All assigned users can access this company</div>
+        <hr class="hr" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;">
+          <button class="btn">Archive</button>
+          <button class="btn">Delete</button>
+          <button class="btn">Save</button>
+        </div>
+        <div style="font-size:11px;color:#888;font-family:sans-serif;margin-top:5px;text-align:right;">
+          For archived companies: <strong>Archive</strong> button becomes <strong>Unarchive</strong> · accessible via Archived filter on Screen 5
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 6 · Business Type dropdown expanded · Phone with country code · Status: Active / Inactive / New</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 7 · COMPANY REQUESTS TAB
+  FIX: NO Save button — read-only log
+═══════════════════════════════════ -->
+<div class="section-label">Screen 7 — Company · Requests Tab</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item active"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title"><span>Company · Zeta Inc</span><span style="display:inline-flex;align-items:center;gap:8px;"><button class="btn">Fetch</button><span class="profile-btn" title="My Profile">👤</span></span></div>
+      <div class="tabs">
+        <div class="tab">Company Info</div>
+        <div class="tab on">Requests</div>
+      </div>
+      <div style="margin-bottom:12px;border:1.5px solid #aaa;background:#f0ede4;padding:9px 13px;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Exact Connection</div>
+        <div style="font-size:12px;display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+          <span style="font-weight:700;color:#080;">● Active</span>
+          <span style="color:#ccc;">|</span>
+          <span><strong>By:</strong> Lisa van Dijk (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cea2a7bdaf8ea8a7bca3e0ada1a3">[email&#160;protected]</a>)</span>
+        </div>
+        <div style="font-size:11px;color:#666;">Connected: 23-03-2024 07:55 &nbsp;·&nbsp; Expires: 15-06-2026</div>
+        <div style="font-size:10px;color:#b00;font-family:sans-serif;margin-top:3px;">If expired, reconnect via Accounting Integration.</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Request ID ↕</th><th>Type</th><th>Created At ↓</th><th>Fetched Period ↕</th><th>Connection Used</th><th>Status ↕</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12814</td><td>Fetch</td><td>23-03-2024 08:42</td><td>2024 P02 – P06</td>
+            <td>
+              <div style="font-size:12px;color:#080;font-weight:700;">● Active</div>
+              <div style="font-size:11px;">Lisa van Dijk</div>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;">Connected: 23-03-2024 07:55</div>
+            </td>
+            <td><span class="badge badge-q">Queued</span></td>
+          </tr>
+          <tr>
+            <td>12813</td><td>Fetch</td><td>23-03-2024 08:15</td><td>2024 P01 – P01</td>
+            <td>
+              <div style="font-size:12px;color:#080;font-weight:700;">● Active</div>
+              <div style="font-size:11px;">Lisa van Dijk</div>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;">Connected: 23-03-2024 07:55</div>
+            </td>
+            <td><span class="badge badge-done">Completed</span></td>
+          </tr>
+          <tr>
+            <td>12789</td><td>Fetch</td><td>21-03-2024 15:17</td><td>2023 P10 – P12</td>
+            <td>
+              <div style="font-size:12px;color:#080;font-weight:700;">● Active</div>
+              <div style="font-size:11px;">Mark Smit</div>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;">Connected: 15-03-2024 09:00</div>
+            </td>
+            <td><span class="badge badge-done">Completed</span></td>
+          </tr>
+          <tr>
+            <td>12756</td><td>Fetch</td><td>15-03-2024 07:30</td><td>2023 P06 – P09</td>
+            <td>
+              <div style="font-size:12px;color:#b00;font-weight:700;">● Inactive</div>
+              <div style="font-size:11px;">Mark Smit</div>
+              <div style="font-size:10px;color:#b00;font-family:sans-serif;">Expired · Connected: 10-03-2024</div>
+            </td>
+            <td><span class="badge badge-done">Completed</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <div style="font-size:11px;color:#aaa;font-family:sans-serif;">Showing 4 of 12 requests · ↕ = sortable · default: newest first · Read-only</div>
+        <button class="btn btn-sm" style="font-size:12px;">View more (8 remaining)</button>
+      </div>
+      <div style="font-size:11px;color:#aaa;font-family:sans-serif;margin-top:4px;">10 rows shown at a time · "View more" loads next 10</div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 7 · Connection info shown (status, user, date) — no raw token · Table shows Active (green) / Inactive (red) per row · dd-mm-yyyy 24h dates</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 8 · FETCH MODAL
+  FIX: Override helper text = "Data will be overwritten if data already exists for this period"
+═══════════════════════════════════ -->
+<div class="section-label">Screen 8 — Fetch Data from Exact (Modal)</div>
+<div class="wf">
+  <div class="modal-bg">
+    <div class="modal">
+      <div class="modal-hd">Fetch Data from Exact <span style="cursor:pointer;font-size:16px">✕</span></div>
+      <div class="modal-body">
+        <div style="font-size:13px;margin-bottom:5px;"><strong>Company:</strong> Zeta Inc &nbsp;<span style="color:#666;font-size:12px;">(Account ID: ACC-512)</span></div>
+        <!-- Exact connection — collapsed summary row -->
+        <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;">
+          <div style="flex:1;border:1.5px solid #bbb;background:#f7f5ef;padding:5px 10px;font-size:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:12px;font-weight:700;color:#080;">● Active</span>
+                <span style="font-size:12px;color:#444;">Exact: Lisa van Dijk</span>
+              </div>
+              <span style="font-size:11px;color:#888;cursor:pointer;text-decoration:underline;font-family:sans-serif;">details ▾</span>
+            </div>
+            <!-- Expanded details panel (shown on click) -->
+            <div style="margin-top:7px;padding-top:7px;border-top:1px solid #ddd;">
+              <div style="color:#555;margin-bottom:2px;">Connected: 23-03-2024 07:55 &nbsp;·&nbsp; Expires: 15-06-2026</div>
+              <div style="color:#555;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a4c8cdd7c5e4c2cdd6c98ac7cbc9">[email&#160;protected]</a></div>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;margin-top:4px;">If inactive, reconnect from Accounting Integration. &nbsp;<span style="cursor:pointer;text-decoration:underline;">details ▴</span></div>
+            </div>
+          </div>
+          <button class="btn btn-sm" style="font-size:11px;padding:2px 9px;white-space:nowrap;flex-shrink:0;">Test</button>
+        </div>
+        <hr class="hr">
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">Period</div>
+        <div style="display:flex;gap:18px;margin-bottom:6px">
+          <div class="crow"><input type="radio" name="pt" checked> Range</div>
+          <div class="crow"><input type="radio" name="pt"> Single Period</div>
+        </div>
+        <div class="prow" style="margin-top:6px;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:12px;width:76px;flex-shrink:0;">Start Period</span>
+          <select class="psel" style="width:56px;"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option><option>2025</option><option>2026</option></select>
+          <select class="psel" style="width:56px;"><option selected>P00</option><option>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option><option>P13</option></select>
+          <span style="font-size:12px;width:66px;flex-shrink:0;margin-left:6px;">End Period</span>
+          <select class="psel" style="width:56px;"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option><option>2025</option><option>2026</option></select>
+          <select class="psel" style="width:56px;"><option>P00</option><option>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option selected>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option><option>P13</option></select>
+        </div>
+        <div style="font-size:11px;color:#888;font-family:sans-serif;margin:4px 0 11px">Fetching: 2024 P01 – P06</div>
+        <hr class="hr">
+        <div class="ibox" style="margin-bottom:9px">
+          <span style="font-size:14px">📋</span>
+          <span><strong>Last sync:</strong> 18-03-2024 &nbsp;·&nbsp; Period 2024 P01 – P06 already fetched</span>
+        </div>
+        <div class="crow">
+          <input type="checkbox" id="ov">
+          <label for="ov" style="font-size:14px">Overwrite existing data for this period</label>
+        </div>
+        <!-- FIXED helper text — no mention of "auto-checked" -->
+        <div style="font-size:11px;color:#888;font-family:sans-serif;margin:2px 0 0 20px">Not checked by default — check to overwrite data that was already fetched for this period</div>
+        <div class="ibox" style="margin-top:9px">
+          <span style="font-size:13px">ℹ</span>
+          <span>This request will be queued and may take a few minutes depending on the period.</span>
+        </div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn">Cancel</button>
+        <button class="btn btn-primary">Request Pull</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 8 · Test Connection button shows Active (green) / Inactive (red) · Session shows username + date, no raw token · Request Pull disabled if Inactive</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 9 · ACCOUNTING INTEGRATION — NOT CONNECTED
+═══════════════════════════════════ -->
+<div class="section-label">Screen 9 — Accounting Integration · Not Connected</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item active"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title"><span>Exact</span><span class="profile-btn" title="My Profile">👤</span></div>
+      <div style="display:flex;justify-content:center;margin-top:24px">
+        <div class="card" style="width:340px;text-align:center">
+          <div style="font-size:30px;margin-bottom:7px">Ⓔ</div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:6px">Not Connected</div>
+          <div style="font-size:13px;color:#555;margin-bottom:13px">Connect your Exact account to import multiple businesses.</div>
+          <button class="btn btn-primary" style="width:100%;font-size:16px;padding:7px">Connect with Exact</button>
+          <hr class="hr">
+          <div style="font-size:12px;color:#666;margin-top:6px">⊙ You will be redirected to Exact to login &amp; authorize.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 9 · Not Connected state</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 10 · ACCOUNTING INTEGRATION — CONNECTED
+  FIX: Full screen shown, nothing cut off
+═══════════════════════════════════ -->
+<div class="section-label">Screen 10 — Accounting Integration · Connected</div>
+<div class="wf">
+  <div class="app" style="min-height:560px">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item active"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title"><span>Exact</span><span class="profile-btn" title="My Profile">👤</span></div>
+
+      <!-- Connected accounts list -->
+      <div class="card">
+        <div class="card-title">Connected Exact Accounts</div>
+        <div class="ibox" style="margin-bottom:10px;">
+          <span>ℹ</span>
+          <span>Each accountant connects their own Exact account. Multiple connections can coexist — each one covers the companies accessible via that account.</span>
+        </div>
+
+        <!-- Connection row 1 — Active -->
+        <div style="border:1.5px solid #bbb;padding:9px 12px;margin-bottom:8px;background:#f7f5ef;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;">Lisa van Dijk</div>
+              <div style="font-size:12px;color:#555;margin-top:2px;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4824213b29082d30292b3c292b2b273d263c662b2725">[email&#160;protected]</a></div>
+              <div style="font-size:11px;color:#888;font-family:sans-serif;">Connected: 23-03-2024 07:55 &nbsp;·&nbsp; Expires: 15-06-2026</div>
+              <div style="margin-top:6px;">
+                <div style="font-size:10px;color:#888;font-family:sans-serif;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.4px;">Session Token</div>
+                <div style="font-family:monospace;font-size:10px;background:#e8e4d8;border:1px solid #bbb;padding:2px 7px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px;">eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJsaXNhLTIwMjQiLCJleHAiOjE3NDU…</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-left:12px;">
+              <span style="font-size:13px;font-weight:700;color:#080;">● Active</span>
+              <button class="btn btn-sm btn-danger">Disconnect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection row 2 — Active -->
+        <div style="border:1.5px solid #bbb;padding:9px 12px;margin-bottom:8px;background:#f7f5ef;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;">Mark Smit</div>
+              <div style="font-size:12px;color:#555;margin-top:2px;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="660b07140d26031e070512070505091308124805090b">[email&#160;protected]</a></div>
+              <div style="font-size:11px;color:#888;font-family:sans-serif;">Connected: 15-03-2024 09:00 &nbsp;·&nbsp; Expires: 10-06-2026</div>
+              <div style="margin-top:6px;">
+                <div style="font-size:10px;color:#888;font-family:sans-serif;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.4px;">Session Token</div>
+                <div style="font-family:monospace;font-size:10px;background:#e8e4d8;border:1px solid #bbb;padding:2px 7px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px;">eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtYXJrLTIwMjQiLCJleHAiOjE3NDU…</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-left:12px;">
+              <span style="font-size:13px;font-weight:700;color:#080;">● Active</span>
+              <button class="btn btn-sm btn-danger">Disconnect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection row 3 — Inactive/Expired -->
+        <div style="border:1.5px solid #e0a0a0;padding:9px 12px;margin-bottom:10px;background:#fff5f5;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:700;">Emma Jansen</div>
+              <div style="font-size:12px;color:#555;margin-top:2px;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="badfd7d7dbfadfc2dbd9cedbd9d9d5cfd4ce94d9d5d7">[email&#160;protected]</a></div>
+              <div style="font-size:11px;color:#b00;font-family:sans-serif;">Connected: 10-01-2024 11:20 &nbsp;·&nbsp; Expired: 10-04-2024</div>
+              <div style="margin-top:6px;">
+                <div style="font-size:10px;color:#b00;font-family:sans-serif;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.4px;">Session Token — Expired</div>
+                <div style="font-family:monospace;font-size:10px;background:#fdf0f0;border:1px solid #e0a0a0;padding:2px 7px;color:#b00;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px;">eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlbW1hLTIwMjQiLCJleHAiOjE3MTA…</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-left:12px;">
+              <span style="font-size:13px;font-weight:700;color:#b00;">● Inactive</span>
+              <button class="btn btn-sm">Reconnect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add another account button -->
+        <div style="text-align:right;">
+          <button class="btn btn-primary">+ Connect Another Exact Account</button>
+        </div>
+      </div>
+
+      <!-- Setup wizard progress -->
+      <div class="card">
+        <div class="card-title">Import Businesses — Setup</div>
+        <div class="bcrumb">
+          <span style="background:#e0ddd5;padding:2px 8px;border:1px solid #bbb">① Connect ✓</span>
+          &nbsp;→&nbsp; ② Select Exact Businesses
+          &nbsp;→&nbsp; ③ Map Companies
+        </div>
+        <div style="text-align:right"><button class="btn">Next: Select Businesses →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 10 · Session token shown once here only — truncated, per connection · Active tokens styled normally · Expired token styled red · Only place tokens appear in the UI</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 11 · SELECT EXACT BUSINESSES (Step 2)
+═══════════════════════════════════ -->
+<div class="section-label">Screen 11 — Select Exact Businesses (Step 2)</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item active"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title" style="font-size:20px;"><span>Select Exact Businesses</span><span class="profile-btn" title="My Profile">👤</span></div>
+      <div class="bcrumb">① Connect ✓ → <span class="cur">② Select Exact Businesses</span> → ③ Map Companies</div>
+      <input class="finput" style="width:100%;margin-bottom:10px" placeholder="🔍 Search businesses in Exact…">
+      <table>
+        <thead><tr><th><input type="checkbox"></th><th>Business Name</th><th>Division ID <span style="font-size:10px;font-weight:400;color:#888;">(from Exact)</span></th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" checked></td><td>ABC Trading BV</td><td>123</td></tr>
+          <tr><td><input type="checkbox" checked></td><td>XYZ Retail BV</td><td>456</td></tr>
+          <tr><td><input type="checkbox" checked></td><td>Kumar &amp; Co</td><td>789</td></tr>
+          <tr><td><input type="checkbox" checked></td><td>Delta Services BV</td><td>102</td></tr>
+          <tr><td><input type="checkbox" checked></td><td>Green Tech Ltd</td><td>204</td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;margin-top:11px"><button class="btn">Next →</button></div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 11 · Step 2 · Select businesses from Exact</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 12 · MAP BUSINESSES TO COMPANIES (Step 3)
+  FIXES:
+  • Existing/previously-synced companies shown by name in the Map to Company dropdown
+  • Session token last used per company shown beside each row
+═══════════════════════════════════ -->
+<div class="section-label">Screen 12 — Map Businesses to Companies (Step 3)</div>
+<div class="wf">
+  <div class="app" style="min-height:540px">
+    <div class="sidebar">
+      <div class="nav-item"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item active"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title" style="font-size:20px;"><span>Map Businesses to Companies</span><span class="profile-btn" title="My Profile">👤</span></div>
+      <div class="bcrumb">② Select Exact Businesses → <span class="cur">③ Map Companies</span></div>
+      <div style="border:1.5px solid #aaa;background:#f0ede4;padding:8px 12px;margin-bottom:11px;font-size:12px;">
+        <div style="font-weight:700;margin-bottom:4px;">Your Active Exact Connection</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+          <span style="font-weight:700;color:#080;font-size:13px;">● Active</span>
+          <span><strong>Lisa van Dijk</strong> (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="74181d071534110c1517001517171b011a005a171b19">[email&#160;protected]</a>)</span>
+        </div>
+        <div style="color:#555;">Connected: 23-03-2024 07:55 &nbsp;·&nbsp; Expires: 15-06-2026</div>
+      </div>
+      <div class="ibox" style="margin-bottom:11px">
+        <span>ℹ</span>
+        <span>System first matches by Division ID → Account ID. If matched, that company is pre-selected. If no ID match, partial name matching is used and matching companies are shown in the dropdown. Choose "+ Create Company" only if no match exists — selecting it for a Division ID that is already mapped will show an inline error.</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px"><input type="checkbox" checked title="Select all"></th>
+            <th>Exact Business</th>
+            <th>Div ID <span style="font-size:10px;font-weight:400;color:#888;">(Exact)</span></th>
+            <th>Map to Company</th>
+            <th>Connection Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Already synced — company shown by name -->
+          <tr>
+            <td style="text-align:center"><input type="checkbox" checked></td>
+            <td>ABC Trading BV</td>
+            <td>(123)</td>
+            <td>
+              <select class="fselect" style="width:155px">
+                <option selected>ABC Trading BV</option>
+                <option>SunCo Solutions</option>
+                <option>Zeta Inc</option>
+                <option>GreenTech</option>
+                <option>+ Create Company</option>
+              </select>
+            </td>
+            <td>
+              <div style="font-size:12px;color:#080;font-weight:700;">● Active</div>
+              <div style="font-size:11px;">Lisa van Dijk</div>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;">Connected: 23-03-2024 · Exp: 15-06-2026</div>
+            </td>
+          </tr>
+          <!-- New — no previous sync -->
+          <tr>
+            <td style="text-align:center"><input type="checkbox" checked></td>
+            <td>XYZ Retail BV</td>
+            <td>(456)</td>
+            <td>
+              <div style="font-size:11px;color:#888;font-family:sans-serif;margin-bottom:3px;">Partial match found:</div>
+              <select class="fselect" style="width:160px">
+                <option selected>XYZ Retail NL (Acc ID: ACC-456)</option>
+                <option>XYZ Retail BE (Acc ID: ACC-457)</option>
+                <option>+ Create Company</option>
+              </select>
+            </td>
+            <td>
+              <div style="font-size:11px;color:#aaa;font-family:sans-serif;">No previous sync</div>
+            </td>
+          </tr>
+          <!-- Existing company, but token expired -->
+          <tr>
+            <td style="text-align:center"><input type="checkbox" checked></td>
+            <td>Kumar &amp; Co</td>
+            <td>(789)</td>
+            <td>
+              <select class="fselect" style="width:155px">
+                <option selected>Zeta Inc</option>
+                <option>+ Create Company</option>
+              </select>
+            </td>
+            <td>
+              <div style="font-size:12px;color:#b00;font-weight:700;">● Inactive</div>
+              <div style="font-size:11px;">Mark Smit</div>
+              <div style="font-size:10px;color:#b00;font-family:sans-serif;">Connected: 15-03-2024 · Expired</div>
+            </td>
+          </tr>
+          <!-- New — no previous sync -->
+          <tr>
+            <td style="text-align:center"><input type="checkbox" checked></td>
+            <td>Delta Services BV</td>
+            <td>(102)</td>
+            <td>
+              <select class="fselect" style="width:155px">
+                <option selected>+ Create Company</option>
+                <option>GreenTech</option>
+              </select>
+            </td>
+            <td>
+              <div style="font-size:11px;color:#aaa;font-family:sans-serif;">No previous sync</div>
+            </td>
+          </tr>
+          <!-- Existing company, active token -->
+          <tr>
+            <td style="text-align:center"><input type="checkbox" checked></td>
+            <td>Green Tech Ltd</td>
+            <td>(204)</td>
+            <td>
+              <select class="fselect" style="width:155px">
+                <option selected>GreenTech</option>
+                <option>+ Create Company</option>
+              </select>
+            </td>
+            <td>
+              <div style="font-size:12px;color:#080;font-weight:700;">● Active</div>
+              <div style="font-size:11px;">Lisa van Dijk</div>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;">Connected: 23-03-2024 · Exp: 15-06-2026</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <div style="font-size:12px;color:#888;font-family:sans-serif">5 of 5 selected · Uncheck any rows you don't want to sync</div>
+        <button class="btn btn-primary">Confirm &amp; Sync</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 12 · Connection bar shows user/status/dates (no token) · Map to Company: full+partial name match, dropdown if multiple hits · Connection Used col: user + Active/Inactive + dates</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 13 · REPORTS — SELECT COMPANY FIRST
+═══════════════════════════════════ -->
+<div class="section-label">Screen 13 — Reports · Select Company First</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item active"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title"><span>Reports</span><span class="profile-btn" title="My Profile">👤</span></div>
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:5px;">
+        <div style="font-size:14px;font-weight:700;white-space:nowrap;">Select Company:</div>
+        <div style="position:relative;width:280px;">
+          <input class="finput" style="width:100%;font-size:14px;padding-right:26px;" placeholder="Search by company name, Account ID or Company ID…" value="">
+          <span style="position:absolute;right:8px;top:6px;font-size:13px;color:#888;">🔍</span>
+        </div>
+      </div>
+      <!-- Dropdown panel — shown when input is focused (before typing: last 5 recent) -->
+      <div style="margin-left:141px;width:280px;border:1.5px solid #888;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.12);">
+        <div style="padding:4px 10px;font-size:10px;color:#aaa;font-family:sans-serif;background:#f5f2ec;border-bottom:1px solid #eee;text-transform:uppercase;letter-spacing:0.5px;">Recently viewed</div>
+        <div style="padding:7px 11px;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0;cursor:pointer;"><span>🕐 Zeta Inc</span><span style="font-size:11px;color:#aaa;">CMP-003 · ACC-512</span></div>
+        <div style="padding:7px 11px;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0;cursor:pointer;"><span>🕐 SunCo Solutions</span><span style="font-size:11px;color:#aaa;">CMP-002 · ACC-234</span></div>
+        <div style="padding:7px 11px;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0;cursor:pointer;"><span>🕐 Acme Corp</span><span style="font-size:11px;color:#aaa;">CMP-001 · ACC-123</span></div>
+        <div style="padding:7px 11px;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0;cursor:pointer;"><span>🕐 Evergreen Mfg</span><span style="font-size:11px;color:#aaa;">CMP-004 · ACC-621</span></div>
+        <div style="padding:7px 11px;font-size:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>🕐 GreenTech</span><span style="font-size:11px;color:#aaa;">CMP-005 · ACC-204</span></div>
+      </div>
+      <div style="text-align:center;color:#bbb;font-size:14px;padding:30px 0">Select a company above to view its reports</div>
+      <div style="font-size:11px;color:#aaa;font-family:sans-serif;text-align:center;font-style:italic;">Accountants and Jr Accountants see only companies assigned to them</div>
+      <div style="font-size:11px;color:#888;font-family:sans-serif;margin-top:6px;text-align:center;font-style:italic;">Once selected, company name becomes static text · use ✕ on Screen 14 to switch</div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 13 · Search by name, Account ID or Company ID · Last 5 recently viewed shown on open · Accountants/Jr Accountants see assigned companies only</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 14 · REPORTS — COMPANY SELECTED
+  FIXES:
+  • Company selector on its own row
+  • Fetch + Generate New Report on a separate row below (not same line as company)
+  • Removed "No company filter needed" note
+═══════════════════════════════════ -->
+<div class="section-label">Screen 14 — Reports · Company Selected · Report List</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item active"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title">Reports</div>
+
+      <!-- Row 1: company — static display after selection, ✕ to switch -->
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px;">
+        <div style="font-size:14px;font-weight:700;white-space:nowrap;">Company:</div>
+        <div style="display:flex;align-items:center;gap:7px;background:#e0ddd5;border:1.5px solid #aaa;padding:4px 10px;">
+          <span style="font-size:14px;font-weight:700;">Zeta Inc</span>
+          <span style="font-size:12px;color:#666;">CMP-003 · ACC-512</span>
+          <span style="font-size:12px;color:#888;cursor:pointer;margin-left:6px;" title="Switch company">✕ Switch</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Last sync + Fetch button aligned on same line -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#f0ede4;border:1.5px solid #ccc;padding:6px 10px;margin-bottom:10px;">
+        <span style="font-size:13px;">📅 Last sync: <strong>18-03-2024</strong> &nbsp;·&nbsp; Period: <strong>2024 P01 – P06</strong></span>
+        <button class="btn" style="font-size:13px;white-space:nowrap;">Fetch</button>
+      </div>
+
+      <!-- Row 3: Filters + Generate New Report aligned on same line -->
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px;">
+        <span style="font-size:13px;">Status:
+          <select class="fselect" style="width:120px;display:inline-block;vertical-align:middle;">
+            <option>All ▾</option><option>Queued</option><option>Completed</option><option>Failed</option>
+          </select>
+        </span>
+        <span style="font-size:13px;">From: <input class="finput" style="width:105px;display:inline-block;vertical-align:middle;" value="01-01-2026"></span>
+        <span style="font-size:13px;">To: <input class="finput" style="width:105px;display:inline-block;vertical-align:middle;" value="07-04-2026"></span>
+        <button class="btn btn-primary" style="margin-left:auto;font-size:13px;white-space:nowrap;">+ Generate New Report</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="cursor:pointer;">Report ID ↕</th>
+            <th style="cursor:pointer;">Created At ↓</th>
+            <th style="cursor:pointer;">Period A ↕</th>
+            <th style="cursor:pointer;">Period B ↕</th>
+            <th style="cursor:pointer;">Status ↕</th>
+            <th>View</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>R0101</td><td>07-04-2026 10:45</td><td>2025 P01–P06</td><td>2026 P01–P06</td><td><span class="badge badge-q">Queued</span></td><td></td></tr>
+          <tr><td>R0102</td><td>06-04-2026 15:30</td><td>2025 P01–P06</td><td>2026 P01–P06</td><td><span class="badge badge-done">Completed</span></td><td>👁</td></tr>
+          <tr><td>R0103</td><td>05-04-2026 14:05</td><td>2024 P01–P06</td><td>2025 P01–P06</td><td><span class="badge badge-done">Completed</span></td><td>👁</td></tr>
+          <tr><td>R0104</td><td>01-04-2026 17:35</td><td>2024 P01–P06</td><td>2025 P01–P06</td><td><span class="badge badge-fail">Failed</span></td><td>⚠️</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#aaa;font-family:sans-serif;margin-top:5px;">↕ = click column header to sort · ↓ = currently sorted descending</div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 14 · Date inputs in dd-mm-yyyy format · Fetch inline with last sync · Generate aligned with filters</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 15 · GENERATE NEW REPORT
+═══════════════════════════════════ -->
+<div class="section-label">Screen 15 — Generate New Report</div>
+<div class="wf">
+  <div class="app">
+    <div class="sidebar">
+      <div class="nav-item active"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+    <div class="content">
+      <div class="page-title"><span>Generate New Report</span><span class="profile-btn" title="My Profile">👤</span></div>
+      <div class="card" style="margin-bottom:11px">
+        <div class="frow"><div class="flabel">Company</div><div class="fro"><strong>Zeta Inc</strong> &nbsp;<span style="color:#666;font-size:12px;">(Account ID: ACC-512)</span></div></div>
+        <div class="frow" style="align-items:flex-start;">
+          <div class="flabel" style="padding-top:5px;">Exact Connection</div>
+          <div style="flex:1;display:flex;align-items:flex-start;gap:8px;">
+          <div style="flex:1;border:1.5px solid #bbb;background:#f7f5ef;padding:5px 10px;font-size:12px;">
+            <!-- Collapsed summary -->
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-weight:700;color:#080;">● Active</span>
+                <span style="color:#444;">Lisa van Dijk</span>
+              </div>
+              <span style="font-size:11px;color:#888;cursor:pointer;text-decoration:underline;font-family:sans-serif;">details ▾</span>
+            </div>
+            <!-- Expanded details panel (shown on click) -->
+            <div style="margin-top:6px;padding-top:6px;border-top:1px solid #ddd;font-size:11px;color:#555;">
+              Connected: 23-03-2024 07:55 &nbsp;·&nbsp; Expires: 15-06-2026<br>
+              <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="523e3b213312372a3331263331313d273c267c313d3f">[email&#160;protected]</a>
+              <div style="font-size:10px;color:#888;font-family:sans-serif;margin-top:3px;">If inactive, reconnect from Accounting Integration. &nbsp;<span style="cursor:pointer;text-decoration:underline;">details ▴</span></div>
+            </div>
+          </div>
+          <button class="btn btn-sm" style="font-size:11px;padding:2px 9px;white-space:nowrap;flex-shrink:0;margin-top:3px;">Test</button>
+          </div>
+        </div>
+        <div class="ibox" style="margin-top:8px;">
+          <span>📋</span>
+          <span>All available report types will be used: P&amp;L, Balance Sheet, GL Transactions, Sales Invoices, Purchase Invoices, VAT/Tax Summary</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:13px">
+        <div class="pbox">
+          <div class="pbox-hd"><span>Period A</span><span style="font-weight:400;font-size:12px;color:#888">Base</span></div>
+          <div class="prow"><span style="width:42px">Start:</span>
+            <select class="psel" style="width:58px"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option selected>2025</option><option>2026</option></select>
+            <select class="psel" style="width:58px"><option selected>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option><option>P13</option></select>
+          </div>
+          <div class="prow"><span style="width:42px">End:</span>
+            <select class="psel" style="width:58px"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option selected>2025</option><option>2026</option></select>
+            <select class="psel" style="width:58px"><option>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option selected>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option><option>P13</option></select>
+          </div>
+          <hr class="hr">
+          <div class="crow"><input type="radio" name="spa"> Single period only</div>
+        </div>
+        <div class="pbox">
+          <div class="pbox-hd"><span>Period B</span><span style="font-weight:400;font-size:12px;color:#888">Compare</span></div>
+          <div class="prow"><span style="width:42px">Start:</span>
+            <select class="psel" style="width:58px"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option selected>2026</option></select>
+            <select class="psel" style="width:58px"><option selected>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option><option>P13</option></select>
+          </div>
+          <div class="prow"><span style="width:42px">End:</span>
+            <select class="psel" style="width:58px"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option selected>2026</option></select>
+            <select class="psel" style="width:58px"><option>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option selected>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option><option>P13</option></select>
+          </div>
+          <hr class="hr">
+          <div class="crow"><input type="radio" name="spb"> Single period only</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:15px">
+        <button class="btn btn-primary" style="padding:7px 34px;font-size:16px">Run Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wf-caption">Screen 15 · Year dropdown: 2020–2026 · Period dropdown: P01–P13 for start and end of both Period A and B</div>
+
+<!-- ═══════════════════════════════════
+  SCREEN 16 · REPORT COMPARISON VIEW
+  FIXES:
+  • Sidebar and content share ONE continuous layout — no separator box
+  • Full comparison table with ALL P&L categories as drillable rows
+  • Each category row shows ▶ to drill into transactions
+  • Housing example shown already expanded as the active drill-down
+  • NO charts / visual diagrams
+═══════════════════════════════════ -->
+<div class="section-label">Screen 16 — Report Comparison View</div>
+<div class="wf">
+  <!-- ONE single flex row: sidebar left, then full content right. No inner boxes. -->
+  <div style="display:flex;min-height:860px">
+
+    <!-- Sidebar — part of the same continuous layout -->
+    <div class="sidebar" style="border-right:2px solid #333;align-self:stretch">
+      <div class="nav-item active"><span>📊</span> Reports</div>
+      <div class="nav-item"><span>🏢</span> Companies</div>
+      <div class="nav-item"><span>🔗</span> Accounting Integration</div>
+    </div>
+
+    <!-- Right side: header + body side-by-side -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+
+      <!-- Page header bar -->
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-bottom:2px solid #333">
+        <div>
+          <div style="font-size:21px;font-weight:700">Report Comparison</div>
+          <div style="font-size:12px;color:#666;margin-top:2px;font-family:sans-serif">
+            Company: <strong>Zeta Inc</strong> &nbsp;|&nbsp;
+            Period A: <strong>2025 P01–P06</strong> &nbsp;|&nbsp;
+            Period B: <strong>2026 P01–P06</strong>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm">⬆ Export</button>
+          <button class="btn btn-sm">↗ Share</button>
+        </div>
+      </div>
+
+      <!-- Report body: main area + AI sidebar -->
+      <div style="display:flex;flex:1">
+
+        <!-- ── Main content panel ── -->
+        <div style="flex:1;padding:13px 15px;border-right:1.5px solid #ccc;min-width:0;overflow:hidden">
+
+          <!-- KPI summary -->
+          <div class="krow">
+            <div class="kcard">
+              <div class="klabel">Total Revenue</div>
+              <div class="kval">€ 120.000,00 ↑25%</div>
+              <div class="kper">Period A: € 96.000,00 &nbsp;→&nbsp; Period B: € 120.000,00</div>
+            </div>
+            <div class="kcard">
+              <div class="klabel">Total Expenses</div>
+              <div class="kval">€ 210.000,00 ↑110%</div>
+              <div class="kper">Period A: € 100.000,00 &nbsp;→&nbsp; Period B: € 210.000,00</div>
+            </div>
+            <div class="kcard">
+              <div class="klabel">Net Profit</div>
+              <div class="kval">€ 35.000,00 ↑75%</div>
+              <div class="kper">Period A: € 20.000,00 &nbsp;→&nbsp; Period B: € 35.000,00</div>
+            </div>
+          </div>
+
+          <!-- AI Analysis -->
+          <div class="ai-box">
+            <div class="ai-title">💡 AI Analysis &amp; Key Insights</div>
+            <div class="ai-pt">Net profit increased 75% — from € 20.000,00 (Period A) to € 35.000,00 (Period B).</div>
+            <div class="ai-pt">Revenue grew 25% driven by Product Line X (#INV-0042) and Product Line Y (#SO-0028).</div>
+            <div class="ai-pt">Largest expense increase: Housing &amp; Utilities (+€ 87.920,00) — new property purchase (#INV-0091) accounts for € 85.000,00 and electricity up 40% (#INV-0094, #INV-0097).</div>
+            <div class="ai-pt">Marketing spend rose +€ 12.000,00 linked to campaign invoice #INV-0051.</div>
+            <div class="ai-pt">Supplier costs increased +€ 8.000,00 evidenced by purchase order #INV-0051 and expense report #ER-0019.</div>
+          </div>
+
+          <!-- ════ COMPARISON TABLE ════ -->
+          <div style="font-size:13px;font-weight:700;margin-bottom:5px">
+            Period Comparison Table
+            <span style="font-size:11px;font-weight:400;color:#888;margin-left:6px">▶ click any row to drill into transactions</span>
+          </div>
+          <table style="font-size:12px;margin-bottom:13px">
+            <thead>
+              <tr>
+                <th style="width:34%">Category</th>
+                <th style="width:15%">Period A</th>
+                <th style="width:15%">Period B</th>
+                <th style="width:15%">Change €</th>
+                <th style="width:11%">Change %</th>
+                <th style="width:10%">Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- REVENUE -->
+              <tr><td colspan="6" style="background:#ddd8ce;font-weight:700;font-size:12px;padding:4px 8px;letter-spacing:0.5px">REVENUE</td></tr>
+              <tr style="cursor:pointer">
+                <td>▶ Product Sales</td>
+                <td>€ 80.000,00</td><td>€ 105.000,00</td>
+                <td style="color:#060">+25.000,00</td><td style="color:#060">+31%</td>
+                <td style="color:#888">2 docs</td>
+              </tr>
+              <tr style="cursor:pointer">
+                <td>▶ Service Revenue</td>
+                <td>€ 16.000,00</td><td>€ 15.000,00</td>
+                <td style="color:#b00">−1.000,00</td><td style="color:#b00">−6%</td>
+                <td style="color:#888">1 doc</td>
+              </tr>
+              <tr style="background:#eee;font-weight:700">
+                <td style="padding-left:14px">Total Revenue</td>
+                <td>€ 96.000,00</td><td>€ 120.000,00</td>
+                <td style="color:#060">+24.000,00</td><td style="color:#060">+25%</td>
+                <td></td>
+              </tr>
+
+              <!-- EXPENSES -->
+              <tr><td colspan="6" style="background:#ddd8ce;font-weight:700;font-size:12px;padding:4px 8px;letter-spacing:0.5px">EXPENSES</td></tr>
+
+              <!-- Housing — shown EXPANDED (active drill-down) -->
+              <tr style="cursor:pointer;background:#fff8e8">
+                <td><strong>▼ Housing &amp; Utilities</strong> <span style="font-size:10px;color:#888">(expanded)</span></td>
+                <td>€ 2.400,00</td><td>€ 90.320,00</td>
+                <td style="color:#b00"><strong>+87.920,00</strong></td><td style="color:#b00"><strong>+3,663%</strong></td>
+                <td style="color:#b00">📎 3</td>
+              </tr>
+              <!-- drill-down rows for Housing -->
+              <tr style="background:#fdf5e0">
+                <td style="padding-left:20px;font-size:11px;color:#555">↳ #INV-0091 · Property Purchase – 12 Oak St</td>
+                <td style="font-size:11px;color:#888">—</td>
+                <td style="font-size:11px">€ 85.000,00</td>
+                <td style="font-size:11px;color:#b00">+85.000,00</td>
+                <td style="font-size:11px;color:#b00">New</td>
+                <td style="font-size:11px">📎</td>
+              </tr>
+              <tr style="background:#fdf5e0">
+                <td style="padding-left:20px;font-size:11px;color:#555">↳ #INV-0094 · Electricity Bill Q1</td>
+                <td style="font-size:11px">€ 1.200,00</td>
+                <td style="font-size:11px">€ 1.680,00</td>
+                <td style="font-size:11px;color:#b00">+480,00</td>
+                <td style="font-size:11px;color:#b00">+40%</td>
+                <td style="font-size:11px">📎</td>
+              </tr>
+              <tr style="background:#fdf5e0">
+                <td style="padding-left:20px;font-size:11px;color:#555">↳ #INV-0097 · Electricity Bill Q2</td>
+                <td style="font-size:11px">€ 1.100,00</td>
+                <td style="font-size:11px">€ 1.540,00</td>
+                <td style="font-size:11px;color:#b00">+440,00</td>
+                <td style="font-size:11px;color:#b00">+40%</td>
+                <td style="font-size:11px">📎</td>
+              </tr>
+
+              <tr style="cursor:pointer">
+                <td>▶ Marketing</td>
+                <td>€ 18.000,00</td><td>€ 30.000,00</td>
+                <td style="color:#b00">+12.000,00</td><td style="color:#b00">+67%</td>
+                <td style="color:#888">1 doc</td>
+              </tr>
+              <tr style="cursor:pointer">
+                <td>▶ Salaries &amp; Staff</td>
+                <td>€ 55.000,00</td><td>€ 56.000,00</td>
+                <td style="color:#b00">+1.000,00</td><td style="color:#b00">+2%</td>
+                <td style="color:#888">—</td>
+              </tr>
+              <tr style="cursor:pointer">
+                <td>▶ Supplier Costs</td>
+                <td>€ 20.000,00</td><td>€ 28.000,00</td>
+                <td style="color:#b00">+8.000,00</td><td style="color:#b00">+40%</td>
+                <td style="color:#888">2 docs</td>
+              </tr>
+              <tr style="cursor:pointer">
+                <td>▶ Other Expenses</td>
+                <td>€ 4.600,00</td><td>€ 5.680,00</td>
+                <td style="color:#b00">+1.080,00</td><td style="color:#b00">+23%</td>
+                <td style="color:#888">—</td>
+              </tr>
+              <tr style="background:#eee;font-weight:700">
+                <td style="padding-left:14px">Total Expenses</td>
+                <td>€ 100.000,00</td><td>€ 210.000,00</td>
+                <td style="color:#b00">+110.000,00</td><td style="color:#b00">+110%</td>
+                <td></td>
+              </tr>
+
+              <!-- NET PROFIT -->
+              <tr style="font-weight:700;background:#e0ddd5">
+                <td>NET PROFIT / LOSS</td>
+                <td>€ 20.000,00</td><td>€ 35.000,00</td>
+                <td style="color:#060">+15.000,00</td><td style="color:#060">+75%</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- NO charts — removed -->
+
+        </div><!-- /main panel -->
+
+        <!-- ── AI Explanation sidebar ── -->
+        <div style="width:210px;flex-shrink:0;padding:11px 12px;background:#f0ede4;border-left:1px solid #ccc">
+
+          <!-- Tabs -->
+          <div style="display:flex;margin-bottom:9px">
+            <div class="tab on" style="font-size:11px;padding:3px 9px">AI Explanation</div>
+            <div class="tab" style="font-size:11px;padding:3px 9px">Evidence Ranking</div>
+          </div>
+
+          <!-- Confidence -->
+          <div style="font-size:12px;margin-bottom:8px">
+            <strong>AI Confidence</strong>
+            <div style="background:#ccc;height:6px;border-radius:2px;margin-top:3px">
+              <div style="background:#333;height:6px;width:87%;border-radius:2px"></div>
+            </div>
+            <div style="font-size:10px;color:#555;margin-top:2px;font-family:sans-serif">87% confidence</div>
+          </div>
+          <hr class="hr">
+
+          <!-- Explanation for active drill-down -->
+          <div style="font-size:12px;font-weight:700;margin-bottom:3px">Housing &amp; Utilities</div>
+          <div style="font-size:11px;color:#555;margin-bottom:9px">A new property was purchased in Period B (€ 85.000,00). Electricity costs also rose ~40% due to the additional premises. These two factors account for € 87.920,00 of the total expense increase.</div>
+
+          <!-- Supporting docs -->
+          <div style="font-size:12px;font-weight:700;margin-bottom:5px">Supporting Documents</div>
+
+          <div style="border:1px solid #ccc;padding:5px 7px;background:#fff;margin-bottom:5px;font-size:11px">
+            <div style="font-weight:700"># INV-0091</div>
+            <div style="color:#555">Property Purchase · 12 Oak St</div>
+            <div style="color:#b00">€ — → € 85.000,00 · New</div>
+            <div style="background:#ddd;height:3px;margin-top:3px"><div style="background:#b00;height:3px;width:92%"></div></div>
+            <div style="font-size:9px;color:#888;font-family:sans-serif">Contribution: 92%</div>
+          </div>
+          <div style="border:1px solid #ccc;padding:5px 7px;background:#fff;margin-bottom:5px;font-size:11px">
+            <div style="font-weight:700"># INV-0094</div>
+            <div style="color:#555">Electricity Q1</div>
+            <div style="color:#b00">€ 1.200,00 → € 1.680,00 · +40%</div>
+            <div style="background
